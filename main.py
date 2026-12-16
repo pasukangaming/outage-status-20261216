@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: MIT
-"""Write the one calm 3 A.M. outage status line to the output directory."""
+"""Write the one calm 3 A.M. outage status line and verify it by read-back.
+
+Production is down, calm is up, and the fix arrives with coffee.
+"""
 
 import os
 from pathlib import Path
@@ -14,7 +17,8 @@ def main() -> None:
     output_path.write_text(ENTRY + "\n", encoding="utf-8")
     written = output_path.read_text(encoding="utf-8")
     assert written == ENTRY + "\n", "entry.txt verification failed"
-    assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 characters"
+    assert "\n" not in ENTRY, "status line must stay on one line"
+    assert 1 <= len(ENTRY) <= 140, f"gate is 1-140 chars, got {len(ENTRY)}"
 
 
 if __name__ == "__main__":
